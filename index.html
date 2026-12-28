@@ -73,7 +73,7 @@
     const query = searchBox.value.trim().toLowerCase();
 
     const visible = orders.filter(o =>
-      (status === "All" || status === "Failed" || o.status === status) &&
+      (status === "All" || o.status === status) &&
       (o.id + " " + o.customer + " " + o.item).toLowerCase().includes(query)
     );
 
