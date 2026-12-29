@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Order Dashboard</title>
+<link rel="icon" href="data:,">
 <style>
   body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
-  .controls { display: flex; gap: 1.5rem; margin-bottom: 1rem; }
+  .controls { display: flex; gap: 1.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
   label { display: flex; flex-direction: column; font-size: 0.9rem; gap: 0.25rem; }
   select, input { padding: 0.4rem; font-size: 1rem; }
   table { border-collapse: collapse; width: 100%; }
@@ -17,6 +18,12 @@
   #details { margin-top: 1.5rem; padding: 1rem; border: 1px solid #ccc; border-radius: 6px; }
   #details[hidden] { display: none; }
   #empty { color: #777; }
+  .table-wrap { overflow-x: auto; }
+  @media (max-width: 480px) {
+    body { margin: 0.75rem; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 0.4rem 0.2rem; }
+  }
 </style>
 </head>
 <body>
@@ -36,12 +43,14 @@
   </label>
 </div>
 
+<div class="table-wrap">
 <table>
   <thead>
     <tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr>
   </thead>
   <tbody id="orders"></tbody>
 </table>
+</div>
 <p id="empty" hidden>No orders match.</p>
 
 <section id="details" hidden></section>
@@ -73,7 +82,7 @@
     const query = searchBox.value.trim().toLowerCase();
 
     const visible = orders.filter(o =>
-      (status === "All" || status === "Failed" || o.status === status) &&
+      (status === "All" || o.status === status) &&
       (o.id + " " + o.customer + " " + o.item).toLowerCase().includes(query)
     );
 
