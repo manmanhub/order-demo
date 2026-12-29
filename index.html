@@ -15,6 +15,7 @@
   tbody tr { cursor: pointer; }
   tbody tr:hover { background: #f3f3f3; }
   tbody tr.selected { background: #e6f0ff; }
+  tbody tr:focus-visible { outline: 2px solid #1a5fd0; outline-offset: -2px; }
   #details { margin-top: 1.5rem; padding: 1rem; border: 1px solid #ccc; border-radius: 6px; }
   #details[hidden] { display: none; }
   #empty { color: #777; }
@@ -95,7 +96,13 @@
         if (i === 4) td.dataset.testid = "status";
         tr.appendChild(td);
       });
+      tr.tabIndex = 0;
       tr.addEventListener("click", () => showDetails(o, tr));
+      tr.addEventListener("keydown", e => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        showDetails(o, tr);
+      });
       tbody.appendChild(tr);
     });
 
@@ -108,6 +115,11 @@
     row.classList.add("selected");
 
     details.innerHTML = "";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "Close";
+    close.addEventListener("click", closeDetails);
+    details.appendChild(close);
     const h2 = document.createElement("h2");
     h2.textContent = "Order " + o.id;
     details.appendChild(h2);
@@ -124,6 +136,19 @@
 
     details.hidden = false;
   }
+
+  function closeDetails() {
+    const row = tbody.querySelector("tr.selected");
+    const hadFocus = details.contains(document.activeElement);
+    details.hidden = true;
+    if (!row) return;
+    row.classList.remove("selected");
+    if (hadFocus) row.focus();
+  }
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !details.hidden) closeDetails();
+  });
 
   statusFilter.addEventListener("change", render);
   searchBox.addEventListener("input", render);
