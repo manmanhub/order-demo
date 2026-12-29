@@ -83,8 +83,8 @@
     const query = searchBox.value.trim().toLowerCase();
 
     const visible = orders.filter(o =>
-      (status === "All" || status === "Delivered" || o.status === status) &&
-      (o.id + " " + o.customer).toLowerCase().includes(query)
+      (status === "All" || o.status === status) &&
+      (o.id + " " + o.customer + " " + o.item).toLowerCase().includes(query)
     );
 
     tbody.innerHTML = "";
@@ -125,7 +125,7 @@
     details.appendChild(h2);
 
     [["Customer", o.customer], ["Item", o.item], ["Date", o.date],
-     ["Total", "$" + o.total.toFixed(0)], ["Status", o.status], ["Address", o.address]]
+     ["Total", "$" + o.total.toFixed(2)], ["Status", o.status], ["Address", o.address]]
       .forEach(([label, value]) => {
         const p = document.createElement("p");
         const b = document.createElement("strong");
